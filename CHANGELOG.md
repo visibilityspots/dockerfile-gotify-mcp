@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v0.3.0] - 2026-12-02
+### :sparkles: New Features
+- [`8f9a8eb`](https://github.com/visibilityspots/dockerfile-gotify-mcp/commit/8f9a8eb7d7f6234cec6dc9499cc7338b05f5df36) - add opt-in send_message tool *(commit by [@visibilityspots](https://github.com/visibilityspots))*
+
+
 ## [v0.2.0] - 2026-11-26
 ### :boom: BREAKING CHANGES
 - due to [`6c3cb6d`](https://github.com/visibilityspots/dockerfile-gotify-mcp/commit/6c3cb6d458514c0e3c2559a7b956329f31dcb5ef) - require a bearer token per client on /mcp *(commit by [@visibilityspots](https://github.com/visibilityspots))*:
@@ -28,3 +33,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [v0.1.0]: https://github.com/visibilityspots/dockerfile-gotify-mcp/compare/c8c157eca9bda090880f8b42e4c97f587a1d87ed...v0.1.0
 [v0.1.1]: https://github.com/visibilityspots/dockerfile-gotify-mcp/compare/v0.1.0...v0.1.1
 [v0.2.0]: https://github.com/visibilityspots/dockerfile-gotify-mcp/compare/v0.1.1...v0.2.0
+[v0.3.0]: https://github.com/visibilityspots/dockerfile-gotify-mcp/compare/v0.2.0...v0.3.0
