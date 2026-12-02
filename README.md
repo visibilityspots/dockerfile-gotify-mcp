@@ -98,8 +98,10 @@ own application, so sending adds no read, delete or manage rights. Without the v
 tool is not registered at all.
 
 `send_message` refuses empty or oversized titles and bodies, clamps the priority to 0-10 and
-allows at most `GOTIFY_SEND_MAX_PER_HOUR` messages per rolling hour, so a looping agent
-cannot flood your phone. The limit is per server process.
+allows at most `GOTIFY_SEND_MAX_PER_HOUR` messages per client per rolling hour, so a looping
+agent cannot flood your phone, nor use up another client's budget. The limit is per server
+process. `GOTIFY_SEND_CLIENTS` (comma-separated client names from `MCP_TOKEN_SHA256`) limits
+who may send; empty means every client.
 
 ## Configuration
 
@@ -113,7 +115,8 @@ cannot flood your phone. The limit is per server process.
 | `MCP_HOST` | `0.0.0.0` | listen address |
 | `MCP_PORT` | `8080` | listen port |
 | `GOTIFY_APP_TOKEN` | | Gotify application token; turns `send_message` on |
-| `GOTIFY_SEND_MAX_PER_HOUR` | `20` | send limit per rolling hour |
+| `GOTIFY_SEND_MAX_PER_HOUR` | `20` | send limit per client per rolling hour |
+| `GOTIFY_SEND_CLIENTS` | | clients that may send, comma-separated; empty = all |
 | `GOTIFY_MESSAGE_MAX_CHARS` | `2000` | longer message bodies are truncated; also the send limit |
 
 The MCP SDK protects against DNS rebinding and allows only `localhost` and `127.0.0.1` by
