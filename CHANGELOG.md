@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v0.3.1] - 2026-12-02
+### :sparkles: New Features
+- [`79b478f`](https://github.com/visibilityspots/dockerfile-gotify-mcp/commit/79b478f856a5ffdd5ce4708ee79a5439050a5aca) - limit sending per client *(commit by [@visibilityspots](https://github.com/visibilityspots))*
+
+
 ## [v0.3.0] - 2026-12-02
 ### :sparkles: New Features
 - [`8f9a8eb`](https://github.com/visibilityspots/dockerfile-gotify-mcp/commit/8f9a8eb7d7f6234cec6dc9499cc7338b05f5df36) - add opt-in send_message tool *(commit by [@visibilityspots](https://github.com/visibilityspots))*
@@ -34,3 +39,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [v0.1.1]: https://github.com/visibilityspots/dockerfile-gotify-mcp/compare/v0.1.0...v0.1.1
 [v0.2.0]: https://github.com/visibilityspots/dockerfile-gotify-mcp/compare/v0.1.1...v0.2.0
 [v0.3.0]: https://github.com/visibilityspots/dockerfile-gotify-mcp/compare/v0.2.0...v0.3.0
+[v0.3.1]: https://github.com/visibilityspots/dockerfile-gotify-mcp/compare/v0.3.0...v0.3.1
