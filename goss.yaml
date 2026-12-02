@@ -23,6 +23,20 @@ command:
     stderr:
       - "path not allowed: /client"
 
+  # without GOTIFY_APP_TOKEN there is no send tool
+  python3 -I -c "import sys; sys.path.insert(0, '/opt/gotify-mcp'); import server; print(sorted(t.name for t in server.mcp._tool_manager.list_tools()))":
+    timeout: 60000
+    exit-status: 0
+    stdout:
+      - "['list_applications', 'list_messages']"
+  # with it, send_message is registered and posts to Gotify (unreachable here)
+  env GOTIFY_APP_TOKEN=test python3 -I -c "import sys; sys.path.insert(0, '/opt/gotify-mcp'); import server; print(sorted(t.name for t in server.mcp._tool_manager.list_tools())); print(server.send_message('t', 'm', 99))":
+    timeout: 60000
+    exit-status: 0
+    stdout:
+      - "send_message"
+      - "Gotify unreachable"
+
 port:
   tcp:8080:
     listening: true

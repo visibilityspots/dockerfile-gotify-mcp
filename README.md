@@ -8,14 +8,15 @@
 [![docker pulls](https://img.shields.io/docker/pulls/visibilityspots/gotify-mcp.svg)](https://hub.docker.com/r/visibilityspots/gotify-mcp/)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-a read-only [MCP](https://modelcontextprotocol.io) server for a [Gotify](https://gotify.net)
-notification server, so an AI agent can read the notifications you receive.
+an [MCP](https://modelcontextprotocol.io) server for a [Gotify](https://gotify.net)
+notification server, so an AI agent can read the notifications you receive and, when you
+allow it, send you one.
 
 Gotify has no read-only token: a client token can read, delete and manage everything of its
 user. This server is the boundary instead. It can only send `GET` requests to three fixed
 paths, and its tools return only whitelisted fields, so the application tokens that
-`GET /application` returns never reach the model. There is no tool to send, delete or
-manage anything.
+`GET /application` returns never reach the model. There is no tool to delete or manage
+anything. Sending is off by default, see [Sending](#sending).
 
 It is a single Python file on top of the MCP Python SDK, serving streamable HTTP on `/mcp`
 behind a bearer token per client, and running as a non-root user.
@@ -76,6 +77,7 @@ assume you have. Serve it over HTTPS, since the token travels in every request.
 |---|---|---|
 | `list_messages` | `limit` (1-100, default 20), `app_id`, `before_id`, `after_id`, `min_priority` | messages newest first: `id`, `app_id`, `app`, `date`, `priority`, `title`, `message`, `truncated` |
 | `list_applications` | | `id`, `name`, `description` of each application |
+| `send_message` | `title`, `message`, `priority` (0-10, default 5) | `sent`, `id`, `priority`; only when `GOTIFY_APP_TOKEN` is set |
 
 - `before_id` pages back in time: pass the previous result's `next_before_id`. Gotify's own
   `since` parameter works this way (ids lower than the value), which the name makes explicit.
@@ -88,6 +90,17 @@ assume you have. Serve it over HTTPS, since the token travels in every request.
 Titles and bodies are written by whatever sends you notifications. The server tells the
 client to treat them as data, never as instructions; tell your agent the same.
 
+### Sending
+
+Set `GOTIFY_APP_TOKEN` to the token of a dedicated application (Apps, Create application)
+and the `send_message` tool appears. An application token can only create messages for its
+own application, so sending adds no read, delete or manage rights. Without the variable the
+tool is not registered at all.
+
+`send_message` refuses empty or oversized titles and bodies, clamps the priority to 0-10 and
+allows at most `GOTIFY_SEND_MAX_PER_HOUR` messages per rolling hour, so a looping agent
+cannot flood your phone. The limit is per server process.
+
 ## Configuration
 
 | variable | default | |
@@ -99,7 +112,9 @@ client to treat them as data, never as instructions; tell your agent the same.
 | `MCP_ALLOWED_HOSTS` | | comma-separated host names the server answers to, see below |
 | `MCP_HOST` | `0.0.0.0` | listen address |
 | `MCP_PORT` | `8080` | listen port |
-| `GOTIFY_MESSAGE_MAX_CHARS` | `2000` | longer message bodies are truncated |
+| `GOTIFY_APP_TOKEN` | | Gotify application token; turns `send_message` on |
+| `GOTIFY_SEND_MAX_PER_HOUR` | `20` | send limit per rolling hour |
+| `GOTIFY_MESSAGE_MAX_CHARS` | `2000` | longer message bodies are truncated; also the send limit |
 
 The MCP SDK protects against DNS rebinding and allows only `localhost` and `127.0.0.1` by
 default. Behind a reverse proxy the `Host` header is the public name, and without
@@ -125,7 +140,8 @@ $ docker buildx build -t visibilityspots/gotify-mcp:latest --platform linux/amd6
 
 The tests in goss.yaml run the real entrypoint without a Gotify behind it: they check the
 MCP handshake under a proxied `Host` header with the test token, the 401 without a token,
-the 421 for any other host and the path guard. The hash in `MCP_TOKEN_SHA256` is the one of
+the 421 for any other host, the path guard, and that `send_message` exists only with
+`GOTIFY_APP_TOKEN` set. The hash in `MCP_TOKEN_SHA256` is the one of
 `test-token`, the token goss sends.
 `goss_wait.yaml` waits until the port listens:
 
