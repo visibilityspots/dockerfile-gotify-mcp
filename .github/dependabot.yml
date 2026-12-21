@@ -10,6 +10,12 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    ignore:
+      # Dependabot has no prerelease switch and proposed python 3.16.0a2
+      # (alpha; pip cannot resolve mcp on it). Skip the whole 3.16 line until
+      # a stable 3.16 exists; remove this rule when python 3.16.0 final is out.
+      - dependency-name: "python"
+        versions: ["3.16.x"]
   # The mcp pin; stay on 1.x (see requirements.txt)
   - package-ecosystem: "pip"
     directory: "/"
