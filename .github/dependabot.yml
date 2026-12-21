@@ -10,6 +10,13 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    ignore:
+      # Dependabot has no prerelease switch and proposed python 3.16.0a2
+      # (alpha; pip cannot resolve mcp on it). This range (Bundler syntax)
+      # hides only 3.16 alpha/beta/rc tags; 3.16.0 final and later pass.
+      # Can be removed once 3.16.0 is out; it does not need to be.
+      - dependency-name: "python"
+        versions: [">= 3.16.a, < 3.16.0"]
   # The mcp pin; stay on 1.x (see requirements.txt)
   - package-ecosystem: "pip"
     directory: "/"
