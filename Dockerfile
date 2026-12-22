@@ -3,7 +3,7 @@ FROM python:3.15.3-alpine3.24
 # The version of this image itself, not of anything inside it: a merged agent/* or Dependabot PR is
 # tagged v<IMAGE_VERSION>-<N> (.github/upstream-bump.sh --current reads this line). Raise it by hand
 # in a PR for a new minor or patch.
-ARG IMAGE_VERSION=0.3.1
+ARG IMAGE_VERSION=0.3.2
 
 # apk upgrade: the python image lags behind the alpine package repo.
 # pip goes after the install, with the CVEs in its vendored packages.
